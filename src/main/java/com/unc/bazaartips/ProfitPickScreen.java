@@ -51,7 +51,8 @@ public class ProfitPickScreen extends BaseScreen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
 		explain.clear();
 		for (int i = 0; i < options.size(); i++) {
 			Button b = buttons.get(i);
@@ -61,7 +62,7 @@ public class ProfitPickScreen extends BaseScreen {
 		explain.add(left, 2, left + 50, 22, "Back to Profit / hr.");
 		drawPanel(graphics);
 		graphics.centeredText(font, "Auto-pick: must use / never use", width / 2, 8, Colors.GOLD);
-		super.extractRenderState(graphics, mouseX, mouseY, delta);
+		super.extractRenderState(graphics);
 		drawExplainStrip(graphics, mouseX, mouseY, height - 6 - explainLines * (font.lineHeight + 1), explainLines,
 				"Hover an option to see what it does.");
 	}

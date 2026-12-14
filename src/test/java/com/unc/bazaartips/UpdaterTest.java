@@ -64,6 +64,22 @@ class UpdaterTest {
 	}
 
 	@Test
+	void anUpdateForAnotherMinecraftVersionIsSkipped(@TempDir Path dir) throws Exception {
+		assertTrue(Updater.fitsGame("~26.4", "26.4"));
+		assertTrue(Updater.fitsGame("~26.4", "26.4.1"));
+		assertFalse(Updater.fitsGame("~26.4", "26.2"));
+		assertFalse(Updater.fitsGame("~26.4", "26.40"));
+		assertTrue(Updater.fitsGame(">=26.2", "26.4"));
+		assertFalse(Updater.fitsGame(">=26.4", "26.2"));
+		assertTrue(Updater.fitsGame("", "26.2"));                    // doesn't say: allowed
+		assertTrue(Updater.fitsGame("~26.4", ""));                   // game version unknown: allowed
+		Path j = dir.resolve("m.jar");
+		Files.write(j, jar("{\"id\":\"bazaartips\",\"version\":\"0.21.0\",\"depends\":{\"minecraft\":\"~26.4\"}}"));
+		assertEquals("~26.4", Updater.needsGame(j));
+		assertTrue(Updater.isMod(j, "0.21.0"));
+	}
+
+	@Test
 	void theWindowsSwapQuotesPathsSafely() {
 		String s = Updater.windowsScript(Path.of("C:/Users/O'Neil/mods/a.jar"), Path.of("C:/u/b.jar"), Path.of("C:/m/b.jar"), Path.of("C:/u"));
 		assertTrue(s.contains("'C:/Users/O''Neil/mods/a.jar'") || s.contains("O''Neil"));

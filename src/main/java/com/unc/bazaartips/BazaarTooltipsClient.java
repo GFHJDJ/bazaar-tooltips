@@ -8,7 +8,6 @@ import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
-import org.lwjgl.glfw.GLFW;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -58,7 +57,7 @@ public class BazaarTooltipsClient implements ClientModInitializer {
 		// B opens the bazaar screen on the tab you used last. Rebind it in Options > Controls > Key Binds > Bazaar Tooltips
 		// (or the Key button on the screen).
 		KeyMapping openFlips = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-				"key.bazaartips.open_flips", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_B, CATEGORY));
+				"key.bazaartips.open_flips", InputConstants.Type.KEYBOARD, InputConstants.KEY_B, CATEGORY));
 		openKey = openFlips;
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			announceUpdate(client);
@@ -86,7 +85,8 @@ public class BazaarTooltipsClient implements ClientModInitializer {
 			} catch (Exception ignored) {
 				// not a plain jar: no self-update
 			}
-			Updater.start(c.getMetadata().getVersion().getFriendlyString(), jar);
+			String game = FabricLoader.getInstance().getModContainer("minecraft").map(m -> m.getMetadata().getVersion().getFriendlyString()).orElse("");
+			Updater.start(c.getMetadata().getVersion().getFriendlyString(), jar, game);
 		});
 	}
 
@@ -176,7 +176,7 @@ public class BazaarTooltipsClient implements ClientModInitializer {
 							.withHoverEvent(new net.minecraft.network.chat.HoverEvent.ShowText(Component.literal("Open the bazaar for " + SiteData.prettyName(h.alert().id())))))));
 		}
 		if (!hits.isEmpty()) {
-			client.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.NOTE_BLOCK_PLING, 1.0f));
+			client.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.NOTE_BLOCK_PLING));
 		}
 	}
 

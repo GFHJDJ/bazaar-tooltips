@@ -22,13 +22,13 @@ final class Overlays {
 	static void register() {
 		ScreenEvents.AFTER_INIT.register((client, screen, w, h) -> {
 			if (screen instanceof AbstractContainerScreen<?> c) {
-				ScreenEvents.afterExtract(screen).register((s, g, mx, my, d) -> bazaarPanel(c, g));
+				ScreenEvents.afterExtract(screen).register((s, g) -> bazaarPanel(c, g));
 			}
 		});
 		HudElementRegistry.attachElementAfter(VanillaHudElements.BOSS_BAR,
-				net.minecraft.resources.Identifier.fromNamespaceAndPath("bazaartips", "orders"), (g, delta) -> orderBox(g));
+				net.minecraft.resources.Identifier.fromNamespaceAndPath("bazaartips", "orders"), g -> orderBox(g));
 		HudElementRegistry.attachElementAfter(VanillaHudElements.BOSS_BAR,
-				net.minecraft.resources.Identifier.fromNamespaceAndPath("bazaartips", "earnings"), (g, delta) -> earningsBox(g));
+				net.minecraft.resources.Identifier.fromNamespaceAndPath("bazaartips", "earnings"), g -> earningsBox(g));
 	}
 
 	// ---- the panel beside a bazaar item's page ----

@@ -134,7 +134,8 @@ public class FiltersScreen extends BaseScreen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
 		explain.clear();
 		drawPanel(graphics);
 		graphics.centeredText(font, "Filters & tax", width / 2, 8, Colors.GOLD);
@@ -142,7 +143,7 @@ public class FiltersScreen extends BaseScreen {
 			graphics.text(font, fit(l.label(), controlX - left - 6), left + 2, l.y() + 6, Colors.GRAY);
 			explain.add(left, l.y(), left + tableWidth, l.y() + 20, l.explanation());
 		}
-		super.extractRenderState(graphics, mouseX, mouseY, delta);
+		super.extractRenderState(graphics);
 		String status = UnlockLookup.status;
 		if (status.isEmpty() && Recipes.hasUnlocks()) {
 			status = Settings.unlocks.values().stream().filter(v -> v > 0).count() + " unlocks saved"

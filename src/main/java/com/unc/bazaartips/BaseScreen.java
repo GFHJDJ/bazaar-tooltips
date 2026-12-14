@@ -182,7 +182,7 @@ abstract class BaseScreen extends Screen {
 		if (event.button() == 1) {
 			for (var e : List.copyOf(rightClicks.entrySet())) {
 				Button b = e.getKey();
-				if (b.visible && b.active && b.isMouseOver(event.x(), event.y()) && children().contains(b)) {
+				if (b.isVisible() && b.active && b.isMouseOver(event.x(), event.y()) && children().contains(b)) {
 					b.playDownSound(minecraft.getSoundManager());
 					e.getValue().run();
 					return true;

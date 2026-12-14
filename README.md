@@ -1,6 +1,6 @@
 # Bazaar Tooltips
 
-A Fabric mod for Minecraft 26.2 that adds live Hypixel Skyblock bazaar prices to item tooltips.
+A Fabric mod for Minecraft 26.4 that adds live Hypixel Skyblock bazaar prices to item tooltips.
 
 ```
 Bazaar price for 1:
@@ -344,7 +344,7 @@ SkyCofl (Flipper price history, Essence listing checks). The only commands it ev
    .\gradlew.bat build
    ```
    The first build downloads Gradle, Minecraft and Fabric, so it takes a few minutes.
-4. The mod is at `build\libs\bazaar-tooltips-0.20.1.jar`.
+4. The mod is at `build\libs\bazaar-tooltips-0.21.0.jar`.
 
 The build also runs the tests in `src/test` (prices, risk warnings, flips, crafts, NPC and forge math, the advisor,
 best amounts, order tracking, alerts, earnings). If one
@@ -356,13 +356,14 @@ The mod checks this repo's Releases a little after Minecraft starts and every 6 
 downloads it into `mods/.bazaartips-update` (Fabric doesn't load from there), checks it really is this mod at that
 version, and tells you in chat. When you close Minecraft it swaps the new jar in for the old one (on Windows a hidden
 PowerShell does it a second later, once Java has let go of the old file), so the next launch runs the new version.
-Turn it off with **Auto-update** in the gear; **Updates** shows the status and checks now when clicked.
+A release built for a different Minecraft version than the one you're running is skipped (the gear's **Updates** line says
+so), so updating Minecraft is the one time you install the mod by hand. Turn it off with **Auto-update** in the gear; **Updates** shows the status and checks now when clicked.
 
 ## Install it
 
-Put these in your Minecraft 26.2 Fabric `mods` folder:
-- `bazaar-tooltips-0.20.1.jar`
-- Fabric API for 26.2 (from Modrinth or CurseForge)
+Put these in your Minecraft 26.4 Fabric `mods` folder:
+- `bazaar-tooltips-0.21.0.jar`
+- Fabric API for 26.4 (from Modrinth or CurseForge)
 
 ## Test it from IntelliJ (optional)
 

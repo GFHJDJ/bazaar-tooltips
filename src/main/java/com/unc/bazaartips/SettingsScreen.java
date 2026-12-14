@@ -214,11 +214,11 @@ public class SettingsScreen extends BaseScreen {
 			boolean vis = y >= top && y + 20 <= bottom;
 			if (w instanceof Button b) {
 				b.setY(y);
-				b.visible = vis;
+				b.setVisible(vis);
 				relabel(b, items.get(i).value().get(), buttonW);       // e.g. the update status changes while you look
 			} else if (w instanceof EditBox e) {
 				e.setY(y + 2);
-				e.visible = vis;
+				e.setVisible(vis);
 			}
 		}
 	}
@@ -231,7 +231,8 @@ public class SettingsScreen extends BaseScreen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
 		place();
 		explain.clear();
 		explain.add(left, 2, left + 50, 22, "Back to the list.");
@@ -250,7 +251,7 @@ public class SettingsScreen extends BaseScreen {
 				explain.add(left, y, left + tableWidth, y + 20, it.label() + ": " + it.explanation());
 			}
 		}
-		super.extractRenderState(graphics, mouseX, mouseY, delta);
+		super.extractRenderState(graphics);
 		drawExplainStrip(graphics, mouseX, mouseY, height - 6 - explainLines * (font.lineHeight + 1), explainLines,
 				maxScroll() > 0 ? "Hover a setting to see what it does. Scroll for more." : "Hover a setting to see what it does.");
 	}

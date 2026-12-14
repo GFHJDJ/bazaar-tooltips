@@ -92,7 +92,11 @@ public final class Updater {
 			while ((e = z.getNextEntry()) != null) {
 				if (!e.getName().equals("fabric.mod.json")) continue;
 				JsonObject o = JsonParser.parseString(new String(z.readAllBytes(), StandardCharsets.UTF_8)).getAsJsonObject();
-				return new String[] {o.get("id").getAsString(), o.get("version").getAsString()};
+				String mc = "";
+				if (o.has("depends") && o.getAsJsonObject("depends").has("minecraft") && o.getAsJsonObject("depends").get("minecraft").isJsonPrimitive()) {
+					mc = o.getAsJsonObject("depends").get("minecraft").getAsString();
+				}
+				return new String[] {o.get("id").getAsString(), o.get("version").getAsString(), mc};
 			}
 		}
 		return null;
@@ -105,6 +109,34 @@ public final class Updater {
 			return info != null && info[0].equals(MOD_ID) && compare(info[1], version) == 0;
 		} catch (Exception e) {
 			return false;
+		}
+	}
+
+	/**
+	 * Whether a jar's Minecraft requirement ("~26.4", "26.4", ">=26.2"...) allows this game version. "~26.4" means any
+	 * 26.4.x. Anything this doesn't understand counts as allowed, as does an unknown game version.
+	 */
+	static boolean fitsGame(String need, String game) {
+		if (need == null || need.isBlank() || game == null || game.isBlank()) return true;
+		String n = need.trim();
+		if (n.startsWith("~")) {
+			String base = n.substring(1);
+			String[] b = base.split("\\.");
+			String prefix = b.length >= 2 ? b[0] + "." + b[1] : base;
+			return game.equals(prefix) || game.startsWith(prefix + ".") || game.startsWith(prefix + "-");
+		}
+		if (n.startsWith(">=")) return compare(game, n.substring(2)) >= 0;
+		if (n.matches("[0-9.]+")) return compare(game, n) == 0 || game.startsWith(n + ".");
+		return true;
+	}
+
+	/** The Minecraft version a jar needs ("" if it doesn't say or can't be read). */
+	static String needsGame(Path jar) {
+		try (InputStream in = Files.newInputStream(jar)) {
+			String[] info = modInfo(in);
+			return info == null ? "" : info[2];
+		} catch (Exception e) {
+			return "";
 		}
 	}
 
@@ -150,6 +182,14 @@ public final class Updater {
 	}
 
 	/** jar = the mod's own jar (null when it isn't one, e.g. running from an IDE: then it never updates itself). */
+	/** The Minecraft version running (set at start), so an update for another Minecraft version isn't installed. */
+	private static volatile String game = "";
+
+	public static synchronized void start(String version, Path jar, String gameVersion) {
+		game = gameVersion == null ? "" : gameVersion;
+		start(version, jar);
+	}
+
 	public static synchronized void start(String version, Path jar) {
 		current = version;
 		ownJar = jar != null && Files.isRegularFile(jar) && jar.toString().endsWith(".jar") ? jar : null;
@@ -230,6 +270,13 @@ public final class Updater {
 					return;
 				}
 				Files.move(part, dest, StandardCopyOption.REPLACE_EXISTING);
+			}
+			// built for another Minecraft version: installing it would stop the game from starting
+			String need = needsGame(dest);
+			if (!fitsGame(need, game)) {
+				Files.deleteIfExists(dest);
+				status = rel.version() + " is for Minecraft " + need.replace("~", "") + " (you're on " + game + "): not installed";
+				return;
 			}
 			staged = rel;
 			stagedFile = dest;

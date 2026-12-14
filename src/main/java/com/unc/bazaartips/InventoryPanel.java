@@ -38,7 +38,7 @@ final class InventoryPanel {
 					"What everything you're carrying is worth, and whether to sell each item on the Bazaar or to an NPC. Click to show or hide."))).build();
 			place(inv, button);
 			Screens.getWidgets(screen).add(button);
-			ScreenEvents.afterExtract(screen).register((s, g, mx, my, d) -> {
+			ScreenEvents.afterExtract(screen).register((s, g) -> {
 				place(inv, button);                           // the recipe book moves the inventory, so follow it
 				if (Settings.invPanel) draw(inv, g);
 			});

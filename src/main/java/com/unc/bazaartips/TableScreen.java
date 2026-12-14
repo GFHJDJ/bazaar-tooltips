@@ -248,10 +248,10 @@ abstract class TableScreen<T> extends BaseScreen {
 			boolean vis = y >= PAGE_TOP && y + 20 <= Math.min(headerTop(), pageBottom);
 			if (b != null) {
 				b.setY(y);
-				b.visible = vis;
+				b.setVisible(vis);
 			} else if (controlBoxes.containsKey(i)) {
 				controlBoxes.get(i).setY(y + 2);
-				controlBoxes.get(i).visible = vis;
+				controlBoxes.get(i).setVisible(vis);
 			}
 		}
 	}
@@ -259,7 +259,7 @@ abstract class TableScreen<T> extends BaseScreen {
 	private void place(EditBox box, int pageY) {
 		int y = screenY(pageY);
 		box.setY(y);
-		box.visible = y >= PAGE_TOP && y + 16 <= Math.min(headerTop(), pageBottom);
+		box.setVisible(y >= PAGE_TOP && y + 16 <= Math.min(headerTop(), pageBottom));
 	}
 
 	private boolean shown(int pageY, int h) {
@@ -374,7 +374,8 @@ abstract class TableScreen<T> extends BaseScreen {
 	// ---- drawing ----
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
 		if (!stamp(search()).equals(builtFor)) {
 			relabelAll();
 			rebuild(false);
@@ -402,8 +403,8 @@ abstract class TableScreen<T> extends BaseScreen {
 		for (int i = 0; i < controls.size(); i++) {
 			Button b = controlButtons.get(i);
 			if (b != null) {
-				if (b.visible) explain.add(b.getX(), b.getY(), b.getX() + controlW, b.getY() + 20, controls.get(i).explanation().get());
-			} else if (controlBoxes.containsKey(i) && controlBoxes.get(i).visible) {
+				if (b.isVisible()) explain.add(b.getX(), b.getY(), b.getX() + controlW, b.getY() + 20, controls.get(i).explanation().get());
+			} else if (controlBoxes.containsKey(i) && controlBoxes.get(i).isVisible()) {
 				int cx = left + (i % perRow) * (controlW + 4), cy = controlBoxes.get(i).getY() - 2;
 				graphics.text(font, controls.get(i).label().get(), cx, cy + 6, Colors.GRAY);
 				explain.add(cx, cy, cx + controlW, cy + 20, controls.get(i).explanation().get());
@@ -424,7 +425,7 @@ abstract class TableScreen<T> extends BaseScreen {
 			if (ex != null) explain.add(left, y - 1, left + tableWidth, y - 1 + lineH, ex);
 		}
 
-		super.extractRenderState(graphics, mouseX, mouseY, delta); // buttons and boxes
+		super.extractRenderState(graphics); // buttons and boxes
 
 		// column names (stay at the top once you scroll down; not drawn while they're still below the bottom edge)
 		int hy = headerTop();

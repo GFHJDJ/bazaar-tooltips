@@ -60,7 +60,8 @@ public class SortScreen extends BaseScreen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
 		explain.clear();
 		int rowGap = rowGap((options.size() + 1) / 2);
 		for (int i = 0; i < options.size(); i++) {
@@ -69,7 +70,7 @@ public class SortScreen extends BaseScreen {
 		}
 		drawPanel(graphics);
 		graphics.centeredText(font, heading, width / 2, 8, Colors.GOLD);
-		super.extractRenderState(graphics, mouseX, mouseY, delta);
+		super.extractRenderState(graphics);
 		drawExplainStrip(graphics, mouseX, mouseY, height - 6 - explainLines * (font.lineHeight + 1), explainLines,
 				"Hover an option to see what it does. '>' marks the current one.");
 	}

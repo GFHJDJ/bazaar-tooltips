@@ -36,7 +36,7 @@ jobs:
         run: |
           VERSION=$(grep '^version=' gradle.properties | cut -d= -f2 | tr -d '[:space:]')
           JAR=$(ls build/libs/*.jar | grep -v -- '-sources' | head -n 1)
-          NOTES="Download the .jar below and put it in your Minecraft 26.2 mods folder, together with Fabric API for 26.2."
+          NOTES="Download the .jar below and put it in your Minecraft 26.4 mods folder, together with Fabric API for 26.4."
           if gh release view "v$VERSION" > /dev/null 2>&1; then
             gh release upload "v$VERSION" "$JAR" --clobber
           else

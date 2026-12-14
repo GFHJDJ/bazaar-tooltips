@@ -206,7 +206,8 @@ abstract class ReportScreen extends BaseScreen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
 		if (!(stamp() + "|" + qty() + "|" + Format.rounded()).equals(builtFor)) rebuild();
 		explain.clear();
 		explainRounded(4);
@@ -227,7 +228,7 @@ abstract class ReportScreen extends BaseScreen {
 		if (titleDrop == 0) graphics.centeredText(font, heading(), width / 2, 10, Colors.GOLD);
 		else graphics.centeredText(font, fit(heading(), tableWidth), width / 2, 28, Colors.GOLD);
 		if (hasQty()) graphics.text(font, qtyLabel(), left + 2, 34 + titleDrop, Colors.GRAY);
-		super.extractRenderState(graphics, mouseX, mouseY, delta);
+		super.extractRenderState(graphics);
 		graphics.fill(left, rowsTop - 3, left + tableWidth, rowsTop - 2, Colors.DIVIDER);
 
 		int explainY = height - 6 - explainLines * (font.lineHeight + 1);
